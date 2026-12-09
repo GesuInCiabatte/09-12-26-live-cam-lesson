@@ -14,7 +14,7 @@ while True:
     if not ok:  # the stream closes about every 30 seconds
         camera = cv2.VideoCapture(URL)  # so open it again
         continue
-    result = model(frame, classes=[2], verbose=False)[0]
+    result = model(frame, classes=[0,1,2,3,4,5,6,7], verbose=False)[0]
 
     # 3. Output: show the boxes in a window; press q to stop
     cv2.imshow("Taichung traffic camera", result.plot())
