@@ -15,12 +15,15 @@ while True:
     if not ok:  # the stream closes about every 30 seconds
         camera = cv2.VideoCapture(URL)  # so open it again
         continue
-    result = model(frame, classes=[2], verbose=False)[0]
+    result = model(frame, classes=[2,3,4,5,6,7], verbose=False)[0]
     count = count + 1
-
+    cars = len(result.boxes)
+    motorcycles = 
+    trucks = 
+#add cars and motorcycle and trucks counter
     # 3. Output: write the number on the picture, then show it
     picture = result.plot()
-    cv2.putText(picture, f"Frame: {count} LUKASZ", (20, 340),
+    cv2.putText(picture, f"Cars: {cars}", (20, 340),
                 cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 0, 0), 4)
     cv2.imshow("Taichung traffic camera", picture)
     if cv2.waitKey(1) == ord("q"):
